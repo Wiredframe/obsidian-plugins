@@ -18,8 +18,10 @@
   --wf-akzent: var(--color-accent);          /* accent colour from the settings */
   --wf-auswahl: color-mix(in srgb, var(--color-accent) 25%, var(--color-base-00));  /* selection, highlights */
   --wf-tint: color-mix(in srgb, var(--color-accent) 7%, var(--color-base-00));      /* tinted surfaces */
-  --wf-tint-stark: color-mix(in srgb, var(--color-accent) 14%, var(--color-base-00)); /* table heads */
-  --wf-zebra: color-mix(in srgb, var(--color-accent) 4%, var(--color-base-10));     /* every other table row */
+  --wf-kopf: var(--color-base-100);          /* table heads: dark petrol, as in the wiredframe app */
+  --wf-kopf-text: var(--color-base-00);
+  --wf-zebra: var(--color-base-10);                                                 /* every other table row: neutral grey */
+  --wf-zeile-hover: color-mix(in srgb, var(--color-accent) 16%, var(--color-base-00)); /* table row under the pointer: clearly green */
   --wf-hover: var(--wf-tint);
   --wf-warm: var(--color-orange);            /* strings and values in code */
   --wf-warnung: var(--color-red);
@@ -61,8 +63,10 @@
   --accent-s: 100%;
   --accent-l: 77%;
   --text-on-accent: #193239;      /* petrol, the site's dark ground */
-  --wf-tint-stark: color-mix(in srgb, var(--color-accent) 12%, var(--color-base-00));
-  --wf-zebra: color-mix(in srgb, var(--color-accent) 4%, var(--color-base-20));
+  --wf-kopf: var(--text-on-accent);         /* the site's petrol from above */
+  --wf-kopf-text: var(--color-base-100);
+  --wf-zebra: var(--color-base-20);
+  --wf-zeile-hover: color-mix(in srgb, var(--color-accent) 15%, var(--color-base-00));
 }
 
 /* ── Notes only: the page ───────────────────────────────────────────── */
@@ -89,18 +93,19 @@
   --list-indent: 1.6em;
   --file-margins: 40px 48px;
 
-  /* Small radii: soft, but not rounded */
-  --radius-s: 3px;
-  --radius-m: 4px;
-  --checkbox-radius: 3px;
-  --code-radius: 3px;
-  --callout-radius: 0;
-  --image-radius: 2px;
+  /* Radii: rounded enough to take the edge off, never pill-shaped */
+  --radius-s: 5px;
+  --radius-m: 8px;
+  --checkbox-radius: 4px;
+  --code-radius: 5px;
+  --callout-radius: 6px;
+  --image-radius: 6px;
+  --wf-radius-zeile: 6px;             /* table rows */
 
   /* Headings: a moderate scale, the sans-serif face, weight and space do the rest */
   --inline-title-font: var(--font-interface);
   --inline-title-size: 2.1em;
-  --inline-title-weight: 700;
+  --inline-title-weight: 650;
   --inline-title-line-height: 1.2;
   --inline-title-color: var(--wf-text);
   --h1-size: 2.1em;
@@ -113,10 +118,10 @@
   --h4-size: 1em;
   --h5-size: 0.92em;
   --h6-size: 0.86em;
-  --h1-weight: 700;
-  --h2-weight: 700;
-  --h3-weight: 700;
-  --h4-weight: 650;
+  --h1-weight: 650;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
   --h5-weight: 600;
   --h6-weight: 600;
   --h1-line-height: 1.2;
@@ -149,7 +154,7 @@
   --tag-background: color-mix(in srgb, var(--wf-akzent) 9%, transparent);
   --tag-background-hover: color-mix(in srgb, var(--wf-akzent) 16%, transparent);
   --tag-border-width: 0;
-  --tag-radius: 3px;
+  --tag-radius: 5px;
   --tag-size: 0.82em;
   --tag-weight: 500;
   --tag-padding-x: 0.45em;
@@ -176,7 +181,7 @@
   --blockquote-font-style: normal;
   --blockquote-color: var(--wf-text);
   --list-marker-color: var(--wf-akzent);
-  --list-bullet-radius: 0;            /* square bullets, like a book's */
+  --list-bullet-radius: 50%;
   --list-bullet-size: 0.32em;
   --list-marker-color-hover: var(--wf-text);
   --checkbox-size: 16px;
@@ -189,15 +194,15 @@
 
   /* Tables (the look itself is set further down) */
   --table-border-width: 0;
-  --table-header-background: var(--wf-tint-stark);
-  --table-header-background-hover: var(--wf-tint-stark);
-  --table-header-color: var(--wf-text);
+  --table-header-background: var(--wf-kopf);
+  --table-header-background-hover: var(--wf-kopf);
+  --table-header-color: var(--wf-kopf-text);
   --table-header-weight: 650;
   --table-header-size: 0.86em;
   --table-text-size: 0.92em;
   --table-background: transparent;
-  --table-row-background-hover: var(--wf-hover);
-  --table-row-alt-background: var(--wf-zebra);
+  --table-row-background-hover: transparent;  /* drawn on the cells instead, see Tables */
+  --table-row-alt-background: transparent;
   --table-column-alt-background: transparent;
   --table-cell-padding: 0.7em 1em;   /* room to breathe */
   --table-selection: color-mix(in srgb, var(--wf-auswahl) 60%, transparent);
@@ -248,19 +253,35 @@
   letter-spacing: -0.012em;
 }
 
-/* The title carries a short, thick accent bar above it, like the opener of a magazine article */
+/* Accent bars with rounded ends: a circle at each end and a rectangle between them, all
+   backgrounds, so nothing changes the layout. --wf-bw is the length, --wf-bh the thickness. */
+.inline-title,
+.markdown-rendered :is(h1, h2),
+.markdown-source-view.mod-cm6 .HyperMD-header-1 .cm-header-1:not(.cm-formatting),
+.markdown-source-view.mod-cm6 .HyperMD-header-2 {
+  --wf-balken:
+    radial-gradient(closest-side, var(--wf-akzent) calc(100% - 0.6px), transparent) 0 0 / var(--wf-bh) var(--wf-bh) no-repeat,
+    radial-gradient(closest-side, var(--wf-akzent) calc(100% - 0.6px), transparent) calc(var(--wf-bw) - var(--wf-bh)) 0 / var(--wf-bh) var(--wf-bh) no-repeat,
+    linear-gradient(var(--wf-akzent), var(--wf-akzent)) calc(var(--wf-bh) / 2) 0 / calc(var(--wf-bw) - var(--wf-bh)) var(--wf-bh) no-repeat;
+}
+
+/* The title carries a short accent bar above it, like the opener of a magazine article */
 .inline-title,
 .markdown-rendered h1 {
+  --wf-bw: var(--wf-balken-h1);
+  --wf-bh: calc(var(--font-text-size) * 0.32);
   padding-top: 0.45em;
-  background: linear-gradient(var(--wf-akzent), var(--wf-akzent)) top left / var(--wf-balken-h1) 0.16em no-repeat;
+  background: var(--wf-balken);
 }
 .inline-title { margin-bottom: 0.5em; }
 .markdown-rendered h1 { margin-top: 1.4em; margin-bottom: 0.5em; }
 .markdown-source-view.mod-cm6 .HyperMD-header-1 { padding-top: 1em; padding-bottom: 0.2em; }
 .markdown-source-view.mod-cm6 .HyperMD-header-1 .cm-header-1:not(.cm-formatting) {
+  --wf-bw: var(--wf-balken-h1);
+  --wf-bh: calc(var(--font-text-size) * 0.32);
   display: inline-block;
   padding-top: 0.45em;
-  background: linear-gradient(var(--wf-akzent), var(--wf-akzent)) top left / var(--wf-balken-h1) 0.16em no-repeat;
+  background: var(--wf-balken);
 }
 
 /* Lead: the first paragraph after the title, a little larger, as in a magazine */
@@ -273,9 +294,11 @@
    backgrounds, so the hairline runs through the middle of the bar instead of touching its edge. */
 .markdown-rendered h2,
 .markdown-source-view.mod-cm6 .HyperMD-header-2 {
+  --wf-bw: var(--wf-balken-h2);
+  --wf-bh: 4px;
   background:
-    linear-gradient(var(--wf-akzent), var(--wf-akzent)) 0 0 / var(--wf-balken-h2) 3px no-repeat,
-    linear-gradient(var(--wf-linie), var(--wf-linie)) 0 1px / 100% 1px no-repeat;
+    var(--wf-balken),
+    linear-gradient(var(--wf-linie), var(--wf-linie)) 0 1.5px / 100% 1px no-repeat;
 }
 .markdown-rendered h2 {
   margin-top: 2.2em;
@@ -366,7 +389,7 @@
   border-radius: 2px;
 }
 
-/* Section break: three small squares in the accent colour instead of a line */
+/* Section break: three small dots in the accent colour instead of a line */
 .markdown-rendered hr,
 .markdown-source-view.mod-cm6 hr {
   overflow: visible;
@@ -378,7 +401,7 @@
 }
 .markdown-rendered hr::after,
 .markdown-source-view.mod-cm6 hr::after {
-  content: "■ ■ ■";
+  content: "● ● ●";
   color: var(--wf-akzent);
   font-family: var(--font-interface);
   font-size: 0.55em;
@@ -391,6 +414,7 @@
   margin: 1.5em 0;
   padding: 0.7em 1.2em;
   background: var(--wf-tint);
+  border-radius: 0 var(--callout-radius) var(--callout-radius) 0;
   font-size: 1.06em;
 }
 .markdown-source-view.mod-cm6 .HyperMD-quote {
@@ -404,26 +428,28 @@
 
 .markdown-rendered code:not(pre code),
 .markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
-  padding: 0.12em 0.32em;
-  border-radius: 3px;
+  padding: 0.08em 0.3em;
+  border-radius: 4px;
+  font-size: 0.88em;
+  background: color-mix(in srgb, var(--wf-akzent) 5%, var(--background-primary));
 }
 .markdown-rendered pre {
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-m);
   padding: 0.9em 1.2em;
   margin-block: 1.3em;
   line-height: 1.5;
 }
 
-/* ── Tables: a tinted head between accent rules, rows on a faint zebra ──
-   The zebra comes from Obsidian's own --table-row-alt-background (set above), so reading view and
-   editor stripe the same rows. */
+/* ── Tables: a dark petrol head and a faint zebra, every row with rounded ends ──
+   Obsidian paints zebra and hover on the <tr>, which cannot be rounded. Its row colours are switched
+   off above and drawn on the cells instead, with the first and last cell of a row rounded, so head,
+   stripes and hover all come out as soft bars. Same odd rows as Obsidian, in both views. */
 
 .markdown-rendered table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0 3px;              /* a little air between the rounded rows */
   margin-block: 1.8em;
-  border-top: 2px solid var(--wf-akzent);
-  border-bottom: 2px solid var(--wf-akzent);
   font-family: var(--font-interface);
   font-variant-numeric: tabular-nums;
 }
@@ -433,26 +459,47 @@
   padding: var(--table-cell-padding);
 }
 .markdown-rendered th {
-  background: var(--wf-tint-stark);
+  background: var(--wf-kopf);
+  color: var(--wf-kopf-text);
   text-align: start;
   vertical-align: bottom;
 }
-.markdown-rendered tbody tr:hover td {
-  background: var(--wf-hover);
+:is(.markdown-rendered, .cm-table-widget) tbody tr:nth-child(odd) > td {
+  background: var(--wf-zebra);
+}
+@media (hover: hover) {
+  :is(.markdown-rendered, .cm-table-widget) tbody tr:hover > td {
+    /* three steps apart: grey stripe, dark petrol head, green hover */
+    background: var(--wf-zeile-hover);
+  }
+}
+:is(.markdown-rendered, .cm-table-widget) tr > :is(th, td):first-child {
+  border-start-start-radius: var(--wf-radius-zeile);
+  border-end-start-radius: var(--wf-radius-zeile);
+}
+:is(.markdown-rendered, .cm-table-widget) tr > :is(th, td):last-child {
+  border-start-end-radius: var(--wf-radius-zeile);
+  border-end-end-radius: var(--wf-radius-zeile);
 }
 
 /* The editor's table widget: the same look */
+/* A cell being edited gets its own small editor, whose .cm-scroller Obsidian sets to the text font;
+   it keeps the table's font instead, so the cell doesn't switch typeface while typing */
+.markdown-source-view.mod-cm6 .cm-table-widget .cm-scroller {
+  font-family: inherit;
+}
 .markdown-source-view.mod-cm6 .cm-table-widget table {
   font-family: var(--font-interface);
   font-variant-numeric: tabular-nums;
-  border-top: 2px solid var(--wf-akzent);
-  border-bottom: 2px solid var(--wf-akzent);
+  border-collapse: separate;
+  border-spacing: 0 3px;              /* a little air between the rounded rows */
 }
 .markdown-source-view.mod-cm6 .cm-table-widget :is(th, td) {
   border-width: 0;
 }
 .markdown-source-view.mod-cm6 .cm-table-widget th {
-  background: var(--wf-tint-stark);
+  background: var(--wf-kopf);
+  color: var(--wf-kopf-text);
 }
 
 /* ── Callouts: a lightly tinted box with an accent edge, title and text in the sans face ── */
@@ -462,7 +509,7 @@
   background: color-mix(in srgb, var(--wf-callout) 8%, var(--background-primary));
   border: none;
   border-left: 4px solid var(--wf-callout);
-  border-radius: 0 4px 4px 0;
+  border-radius: var(--callout-radius);
   margin: 1.6em 0;
   mix-blend-mode: normal;
 }
