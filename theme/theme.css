@@ -193,7 +193,7 @@
   --checklist-done-color: var(--wf-leise);
 
   /* Tables (the look itself is set further down) */
-  --table-border-width: 0;
+  --table-border-width: 0px;         /* with a unit: Obsidian uses it in calc() for the selection box */
   --table-header-background: var(--wf-kopf);
   --table-header-background-hover: var(--wf-kopf);
   --table-header-color: var(--wf-kopf-text);
@@ -205,8 +205,11 @@
   --table-row-alt-background: transparent;
   --table-column-alt-background: transparent;
   --table-cell-padding: 0.7em 1em;   /* room to breathe */
-  --table-selection: color-mix(in srgb, var(--wf-auswahl) 60%, transparent);
+  --table-selection: color-mix(in srgb, var(--wf-akzent) 30%, transparent);  /* must beat zebra and the green hover */
+  --table-selection-blend-mode: normal;
   --table-selection-border-color: var(--wf-akzent);
+  --table-selection-border-width: 2px;
+  --table-selection-border-radius: calc(var(--wf-radius-zeile) + var(--table-selection-border-width));  /* the box sits outside the row, so its corners are larger */
   --table-drag-handle-background-active: var(--wf-akzent);
   --table-drag-handle-color-active: var(--text-on-accent);
 
@@ -500,6 +503,17 @@
 .markdown-source-view.mod-cm6 .cm-table-widget th {
   background: var(--wf-kopf);
   color: var(--wf-kopf-text);
+}
+
+/* Selected cells: Obsidian only draws the side edges of a selection; top and bottom get one too,
+   so a selected range reads as a closed, clearly tinted box */
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td).is-selected.top::after {
+  border-top-width: var(--table-selection-border-width);
+  top: calc(-1 * var(--table-selection-border-width));       /* outside the row, like the side edges */
+}
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td).is-selected.bottom::after {
+  border-bottom-width: var(--table-selection-border-width);
+  bottom: calc(-1 * var(--table-selection-border-width));
 }
 
 /* ── Callouts: a lightly tinted box with an accent edge, title and text in the sans face ── */
