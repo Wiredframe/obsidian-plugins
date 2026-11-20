@@ -19,7 +19,7 @@ const TYPE_ICONS = {
 
 module.exports = class NavigatorPlugin extends Plugin {
 	async onload() {
-		this.data = Object.assign({ folder: "/", expanded: [], icons: {}, notesOnly: false }, await this.loadData());
+		this.data = Object.assign({ folder: "/", expanded: [], icons: {}, notesOnly: false, focusTree: false }, await this.loadData());
 		this.registerView(VIEW, (leaf) => new NavigatorView(leaf, this));
 		this.addCommand({ id: "open", name: "Navigator öffnen", callback: () => this.activate() });
 		this.addCommand({
@@ -31,6 +31,11 @@ module.exports = class NavigatorPlugin extends Plugin {
 				if (!checking) this.activate().then((view) => view && view.reveal(file));
 				return true;
 			},
+		});
+		this.addCommand({
+			id: "focus-tree",
+			name: "Nur den Ordner der aktuellen Datei aufklappen (ein/aus)",
+			callback: () => this.toggleFocusTree(),
 		});
 		// Open on app start only: after a plugin reload Obsidian restores the existing tab itself, a bit later
 		if (!this.app.workspace.layoutReady) this.app.workspace.onLayoutReady(() => {
@@ -61,6 +66,16 @@ module.exports = class NavigatorPlugin extends Plugin {
 
 	save() {
 		this.saveData(this.data);
+	}
+
+	toggleFocusTree() {
+		this.data.focusTree = !this.data.focusTree;
+		this.save();
+		new Notice(this.data.focusTree ? "Navigator klappt nur noch den Ordner der aktuellen Datei auf" : "Navigator merkt sich aufgeklappte Ordner wieder");
+		const file = this.app.workspace.getActiveFile();
+		for (const leaf of this.app.workspace.getLeavesOfType(VIEW)) {
+			if (leaf.view instanceof NavigatorView && file) leaf.view.reveal(file);
+		}
 	}
 };
 
@@ -124,15 +139,20 @@ class NavigatorView extends ItemView {
 			this.previews.delete(file.path);
 			if (this.isRecent() || (this.items && this.items.includes(file))) this.refresh();
 		}));
-		// Switching tabs follows the active file: jump to its folder unless it is already in the list
+		// Switching tabs, history, quick switcher, links: all end in file-open. Follow the active file and
+		// jump to its folder unless it is already in the list. With focusTree the tree shows only its path.
 		this.registerEvent(this.app.workspace.on("file-open", (file) => {
 			if (!file) return;
-			if (this.items && this.items.includes(file)) { this.cursor = file.path; this.markCursor(); this.scrollToCursor(); }
+			if (this.items && this.items.includes(file)) {
+				this.cursor = file.path; this.markCursor(); this.scrollToCursor();
+				if (this.data.focusTree) { this.expandOnly(file); this.renderTree(); this.scrollToFolder(); }
+			}
 			else this.reveal(file);
 		}));
 		// After a reload no file-open arrives, so start with the active file marked
 		const active = this.app.workspace.getActiveFile();
 		if (active) this.cursor = active.path;
+		if (active && this.data.focusTree) this.expandOnly(active);
 		this.render();
 	}
 
@@ -436,15 +456,28 @@ class NavigatorView extends ItemView {
 	}
 
 	reveal(file) {
-		let f = file.parent;
-		const set = new Set(this.data.expanded);
-		while (f && !f.isRoot()) { set.add(f.path); f = f.parent; }
-		this.data.expanded = [...set];
+		if (this.data.focusTree) this.expandOnly(file);
+		else {
+			const set = new Set(this.data.expanded);
+			for (const p of ancestors(file)) set.add(p);
+			this.data.expanded = [...set];
+		}
 		this.cursor = file.path;
 		this.select(file.parent);
 		for (const el of [this.treeEl.querySelector(".is-selected"), this.listEl.querySelector(".is-selected")]) {
 			if (el) el.scrollIntoView({ block: "center" });
 		}
+	}
+
+	// Collapse everything except the folders leading to the file
+	expandOnly(file) {
+		this.data.expanded = ancestors(file);
+		this.plugin.save();
+	}
+
+	scrollToFolder() {
+		const el = this.treeEl.querySelector(".is-selected");
+		if (el) el.scrollIntoView({ block: "nearest" });
 	}
 
 	// ---- Context menus ----
@@ -464,6 +497,9 @@ class NavigatorView extends ItemView {
 		const menu = new Menu();
 		menu.addItem((i) => i.setTitle("Neue Notiz").setIcon("square-pen").onClick(() => this.newNote(folder)));
 		menu.addItem((i) => i.setTitle("Neuer Ordner …").setIcon("folder-plus").onClick(() => this.newFolder(folder)));
+		menu.addSeparator();
+		menu.addItem((i) => i.setTitle("Nur Ordner der aktuellen Datei aufklappen").setIcon("fold-vertical")
+			.setChecked(this.data.focusTree).onClick(() => this.plugin.toggleFocusTree()));
 		if (!folder.isRoot()) {
 			menu.addSeparator();
 			menu.addItem((i) => i.setTitle("Umbenennen …").setIcon("pencil").onClick(() => this.rename(folder)));
@@ -510,6 +546,13 @@ class NavigatorView extends ItemView {
 			this.renderTree();
 		}, true);
 	}
+}
+
+// Paths of all folders above a file, without the vault root
+function ancestors(file) {
+	const paths = [];
+	for (let f = file.parent; f && !f.isRoot(); f = f.parent) paths.push(f.path);
+	return paths;
 }
 
 // Small input dialog, Enter confirms
