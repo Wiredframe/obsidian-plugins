@@ -71,9 +71,9 @@
 
 /* ── Notes only: the page ───────────────────────────────────────────── */
 
-.workspace-leaf-content[data-type="markdown"] .view-content,
-.markdown-embed,
-.hover-popover {
+.workspace-leaf-content[data-type="markdown"] .view-content:where(:not(.canvas-node, .canvas-node *)),
+.markdown-embed:where(:not(.canvas-node, .canvas-node *)),
+.hover-popover:where(:not(.canvas-node, .canvas-node *)) {
   --background-modifier-border: var(--wf-linie);
   --background-modifier-hover: var(--wf-hover);
   --background-modifier-border-hover: var(--wf-akzent);
@@ -236,32 +236,32 @@
    All in the interface font, tightly set. Space above is larger than below: a heading belongs to
    the text after it. */
 
-.inline-title,
-.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
-.markdown-source-view.mod-cm6 :is(.HyperMD-header, .cm-header) {
+.inline-title:where(:not(.canvas-node, .canvas-node *)),
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6):where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 :is(.HyperMD-header, .cm-header):where(:not(.canvas-node, .canvas-node *)) {
   font-family: var(--font-interface);
 }
-.inline-title,
-.markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+.inline-title:where(:not(.canvas-node, .canvas-node *)),
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6):where(:not(.canvas-node, .canvas-node *)) {
   text-wrap: balance;
   hyphens: none;
 }
-.inline-title,
-.markdown-rendered h1,
-.markdown-source-view.mod-cm6 .cm-header-1 {
+.inline-title:where(:not(.canvas-node, .canvas-node *)),
+.markdown-rendered h1:where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 .cm-header-1:where(:not(.canvas-node, .canvas-node *)) {
   letter-spacing: -0.022em;
 }
-.markdown-rendered :is(h2, h3),
-.markdown-source-view.mod-cm6 :is(.cm-header-2, .cm-header-3) {
+.markdown-rendered :is(h2, h3):where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 :is(.cm-header-2, .cm-header-3):where(:not(.canvas-node, .canvas-node *)) {
   letter-spacing: -0.012em;
 }
 
 /* Accent bars with rounded ends: a circle at each end and a rectangle between them, all
    backgrounds, so nothing changes the layout. --wf-bw is the length, --wf-bh the thickness. */
-.inline-title,
-.markdown-rendered :is(h1, h2),
-.markdown-source-view.mod-cm6 .HyperMD-header-1 .cm-header-1:not(.cm-formatting),
-.markdown-source-view.mod-cm6 .HyperMD-header-2 {
+.inline-title:where(:not(.canvas-node, .canvas-node *)),
+.markdown-rendered :is(h1, h2):where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 .HyperMD-header-1 .cm-header-1:not(.cm-formatting):where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 .HyperMD-header-2:where(:not(.canvas-node, .canvas-node *)) {
   --wf-balken:
     radial-gradient(closest-side, var(--wf-akzent) calc(100% - 0.6px), transparent) 0 0 / var(--wf-bh) var(--wf-bh) no-repeat,
     radial-gradient(closest-side, var(--wf-akzent) calc(100% - 0.6px), transparent) calc(var(--wf-bw) - var(--wf-bh)) 0 / var(--wf-bh) var(--wf-bh) no-repeat,
@@ -269,17 +269,17 @@
 }
 
 /* The title carries a short accent bar above it, like the opener of a magazine article */
-.inline-title,
-.markdown-rendered h1 {
+.inline-title:where(:not(.canvas-node, .canvas-node *)),
+.markdown-rendered h1:where(:not(.canvas-node, .canvas-node *)) {
   --wf-bw: var(--wf-balken-h1);
   --wf-bh: calc(var(--font-text-size) * 0.32);
   padding-top: 0.45em;
   background: var(--wf-balken);
 }
-.inline-title { margin-bottom: 0.5em; }
-.markdown-rendered h1 { margin-top: 1.4em; margin-bottom: 0.5em; }
-.markdown-source-view.mod-cm6 .HyperMD-header-1 { padding-top: 1em; padding-bottom: 0.2em; }
-.markdown-source-view.mod-cm6 .HyperMD-header-1 .cm-header-1:not(.cm-formatting) {
+.inline-title:where(:not(.canvas-node, .canvas-node *)) { margin-bottom: 0.5em; }
+.markdown-rendered h1:where(:not(.canvas-node, .canvas-node *)) { margin-top: 1.4em; margin-bottom: 0.5em; }
+.markdown-source-view.mod-cm6 .HyperMD-header-1:where(:not(.canvas-node, .canvas-node *)) { padding-top: 1em; padding-bottom: 0.2em; }
+.markdown-source-view.mod-cm6 .HyperMD-header-1 .cm-header-1:not(.cm-formatting):where(:not(.canvas-node, .canvas-node *)) {
   --wf-bw: var(--wf-balken-h1);
   --wf-bh: calc(var(--font-text-size) * 0.32);
   display: inline-block;
@@ -288,104 +288,104 @@
 }
 
 /* Lead: the first paragraph after the title, a little larger, as in a magazine */
-.markdown-rendered div:is(.el-h1, .mod-header) + div.el-p > p {
+.markdown-rendered div:is(.el-h1, .mod-header) + div.el-p > p:where(:not(.canvas-node, .canvas-node *)) {
   font-size: 1.12em;
   line-height: 1.55;
 }
 
 /* H2 opens a section: a hairline across the full width with a short accent bar on it. Both are
    backgrounds, so the hairline runs through the middle of the bar instead of touching its edge. */
-.markdown-rendered h2,
-.markdown-source-view.mod-cm6 .HyperMD-header-2 {
+.markdown-rendered h2:where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 .HyperMD-header-2:where(:not(.canvas-node, .canvas-node *)) {
   --wf-bw: var(--wf-balken-h2);
   --wf-bh: 4px;
   background:
     var(--wf-balken),
     linear-gradient(var(--wf-linie), var(--wf-linie)) 0 1.5px / 100% 1px no-repeat;
 }
-.markdown-rendered h2 {
+.markdown-rendered h2:where(:not(.canvas-node, .canvas-node *)) {
   margin-top: 2.2em;
   margin-bottom: 0.55em;
   padding-top: 0.6em;
 }
-.markdown-source-view.mod-cm6 .HyperMD-header-2 {
+.markdown-source-view.mod-cm6 .HyperMD-header-2:where(:not(.canvas-node, .canvas-node *)) {
   padding-top: 0.6em !important;
   padding-bottom: 0.15em !important;
 }
 /* CodeMirror miscounts heights when lines carry margins, so the room above the rule goes on the
    line before it. Same shape as Obsidian's own rule for the line after a heading, one class stronger. */
-.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header-2):has(+ .cm-line.HyperMD-header-2) {
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header-2):has(+ .cm-line.HyperMD-header-2):where(:not(.canvas-node, .canvas-node *)) {
   padding-bottom: 1.6em;
 }
 
-.markdown-rendered h3 { margin-top: 1.8em; margin-bottom: 0.4em; }
-.markdown-source-view.mod-cm6 .HyperMD-header-3 { padding-top: 1.1em !important; padding-bottom: 0.1em !important; }
+.markdown-rendered h3:where(:not(.canvas-node, .canvas-node *)) { margin-top: 1.8em; margin-bottom: 0.4em; }
+.markdown-source-view.mod-cm6 .HyperMD-header-3:where(:not(.canvas-node, .canvas-node *)) { padding-top: 1.1em !important; padding-bottom: 0.1em !important; }
 
-.markdown-rendered :is(h4, h5, h6) { margin-top: 1.5em; margin-bottom: 0.3em; }
-.markdown-source-view.mod-cm6 :is(.HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
+.markdown-rendered :is(h4, h5, h6):where(:not(.canvas-node, .canvas-node *)) { margin-top: 1.5em; margin-bottom: 0.3em; }
+.markdown-source-view.mod-cm6 :is(.HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6):where(:not(.canvas-node, .canvas-node *)) {
   padding-top: 0.8em !important;
   padding-bottom: 0.05em !important;
 }
 
 /* The # markers in the editor stay small and quiet */
-.markdown-source-view.mod-cm6 .cm-formatting-header {
+.markdown-source-view.mod-cm6 .cm-formatting-header:where(:not(.canvas-node, .canvas-node *)) {
   color: var(--wf-linie);
   font-weight: 400;
 }
 
 /* A heading at the very top of a note needs no space above it */
-.markdown-rendered .markdown-preview-sizer > div:is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6):nth-child(1 of :not(.mod-header, .mod-frontmatter, .markdown-preview-pusher)) > :is(h1, h2, h3, h4, h5, h6) {
+.markdown-rendered .markdown-preview-sizer > div:is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6):nth-child(1 of :not(.mod-header, .mod-frontmatter, .markdown-preview-pusher)) > :is(h1, h2, h3, h4, h5, h6):where(:not(.canvas-node, .canvas-node *)) {
   margin-top: 0;
 }
 
 /* ── Running text ───────────────────────────────────────────────────── */
 
-.markdown-rendered :is(p, li) {
+.markdown-rendered :is(p, li):where(:not(.canvas-node, .canvas-node *)) {
   text-wrap: pretty;
 }
 /* Loose lists (blank line between items) wrap each item in a paragraph: keep the items as close as
    in a tight list */
-.markdown-rendered li > p {
+.markdown-rendered li > p:where(:not(.canvas-node, .canvas-node *)) {
   margin-block: 0.25em;
 }
-.markdown-rendered :is(ul, ol) ul,
-.markdown-rendered :is(ul, ol) ol {
+.markdown-rendered :is(ul, ol) ul:where(:not(.canvas-node, .canvas-node *)),
+.markdown-rendered :is(ul, ol) ol:where(:not(.canvas-node, .canvas-node *)) {
   margin-block: 0.15em;
 }
 /* Numbers of ordered lists in the accent colour and the sans face, in both views */
-.markdown-rendered ol > li::marker,
-.markdown-source-view.mod-cm6 .cm-formatting-list-ol {
+.markdown-rendered ol > li:where(:not(.canvas-node, .canvas-node *))::marker,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ol:where(:not(.canvas-node, .canvas-node *)) {
   color: var(--wf-akzent);
   font-family: var(--font-interface);
   font-size: 0.9em;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.markdown-rendered sup.footnote-ref a {
+.markdown-rendered sup.footnote-ref a:where(:not(.canvas-node, .canvas-node *)) {
   color: var(--wf-akzent);
   font-family: var(--font-interface);
   font-weight: 600;
 }
 
-.markdown-rendered a,
-.markdown-rendered .internal-link,
-.markdown-rendered .external-link,
-.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) {
+.markdown-rendered a:where(:not(.canvas-node, .canvas-node *)),
+.markdown-rendered .internal-link:where(:not(.canvas-node, .canvas-node *)),
+.markdown-rendered .external-link:where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url):where(:not(.canvas-node, .canvas-node *)) {
   text-underline-offset: 0.18em;
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
-.markdown-rendered a:hover {
+.markdown-rendered a:hover:where(:not(.canvas-node, .canvas-node *)) {
   text-decoration-color: currentColor;
 }
 
-.markdown-rendered strong,
-.markdown-source-view.mod-cm6 .cm-strong {
+.markdown-rendered strong:where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 .cm-strong:where(:not(.canvas-node, .canvas-node *)) {
   font-weight: 700;
 }
 
 /* Highlight: the muted lime of the selection, like a marker pen */
-.markdown-rendered mark,
-.markdown-source-view.mod-cm6 .cm-highlight {
+.markdown-rendered mark:where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 .cm-highlight:where(:not(.canvas-node, .canvas-node *)) {
   background: color-mix(in srgb, var(--wf-auswahl) 85%, transparent);
   color: inherit;
   padding: 0.05em 0.15em;
@@ -393,8 +393,8 @@
 }
 
 /* Section break: three small dots in the accent colour instead of a line */
-.markdown-rendered hr,
-.markdown-source-view.mod-cm6 hr {
+.markdown-rendered hr:where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 hr:where(:not(.canvas-node, .canvas-node *)) {
   overflow: visible;
   height: 1em;
   margin: 2em auto;
@@ -402,8 +402,8 @@
   text-align: center;
   background: none;
 }
-.markdown-rendered hr::after,
-.markdown-source-view.mod-cm6 hr::after {
+.markdown-rendered hr:where(:not(.canvas-node, .canvas-node *))::after,
+.markdown-source-view.mod-cm6 hr:where(:not(.canvas-node, .canvas-node *))::after {
   content: "● ● ●";
   color: var(--wf-akzent);
   font-family: var(--font-interface);
@@ -413,30 +413,30 @@
 }
 
 /* Quote: a pull quote on a tinted ground with an accent edge */
-.markdown-rendered blockquote {
+.markdown-rendered blockquote:where(:not(.canvas-node, .canvas-node *)) {
   margin: 1.5em 0;
   padding: 0.7em 1.2em;
   background: var(--wf-tint);
   border-radius: 0 var(--callout-radius) var(--callout-radius) 0;
   font-size: 1.06em;
 }
-.markdown-source-view.mod-cm6 .HyperMD-quote {
+.markdown-source-view.mod-cm6 .HyperMD-quote:where(:not(.canvas-node, .canvas-node *)) {
   background: var(--wf-tint);
 }
-.markdown-source-view.mod-cm6 .HyperMD-quote::before {
+.markdown-source-view.mod-cm6 .HyperMD-quote:where(:not(.canvas-node, .canvas-node *))::before {
   margin-inline-end: 0.9em;
 }
 
 /* ── Code ───────────────────────────────────────────────────────────── */
 
-.markdown-rendered code:not(pre code),
-.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
+.markdown-rendered code:not(pre code):where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting):where(:not(.canvas-node, .canvas-node *)) {
   padding: 0.08em 0.3em;
   border-radius: 4px;
   font-size: 0.88em;
   background: color-mix(in srgb, var(--wf-akzent) 5%, var(--background-primary));
 }
-.markdown-rendered pre {
+.markdown-rendered pre:where(:not(.canvas-node, .canvas-node *)) {
   border: none;
   border-radius: var(--radius-m);
   padding: 0.9em 1.2em;
@@ -449,38 +449,38 @@
    off above and drawn on the cells instead, with the first and last cell of a row rounded, so head,
    stripes and hover all come out as soft bars. Same odd rows as Obsidian, in both views. */
 
-.markdown-rendered table {
+.markdown-rendered table:where(:not(.canvas-node, .canvas-node *)) {
   border-collapse: separate;
   border-spacing: 0 3px;              /* a little air between the rounded rows */
   margin-block: 1.8em;
   font-family: var(--font-interface);
   font-variant-numeric: tabular-nums;
 }
-.markdown-rendered :is(th, td),
-.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+.markdown-rendered :is(th, td):where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper:where(:not(.canvas-node, .canvas-node *)) {
   border: none;
   padding: var(--table-cell-padding);
 }
-.markdown-rendered th {
+.markdown-rendered th:where(:not(.canvas-node, .canvas-node *)) {
   background: var(--wf-kopf);
   color: var(--wf-kopf-text);
   text-align: start;
   vertical-align: bottom;
 }
-:is(.markdown-rendered, .cm-table-widget) tbody tr:nth-child(odd) > td {
+:is(.markdown-rendered, .cm-table-widget) tbody tr:nth-child(odd) > td:where(:not(.canvas-node, .canvas-node *)) {
   background: var(--wf-zebra);
 }
 @media (hover: hover) {
-  :is(.markdown-rendered, .cm-table-widget) tbody tr:hover > td {
+  :is(.markdown-rendered, .cm-table-widget) tbody tr:hover > td:where(:not(.canvas-node, .canvas-node *)) {
     /* three steps apart: grey stripe, dark petrol head, green hover */
     background: var(--wf-zeile-hover);
   }
 }
-:is(.markdown-rendered, .cm-table-widget) tr > :is(th, td):first-child {
+:is(.markdown-rendered, .cm-table-widget) tr > :is(th, td):first-child:where(:not(.canvas-node, .canvas-node *)) {
   border-start-start-radius: var(--wf-radius-zeile);
   border-end-start-radius: var(--wf-radius-zeile);
 }
-:is(.markdown-rendered, .cm-table-widget) tr > :is(th, td):last-child {
+:is(.markdown-rendered, .cm-table-widget) tr > :is(th, td):last-child:where(:not(.canvas-node, .canvas-node *)) {
   border-start-end-radius: var(--wf-radius-zeile);
   border-end-end-radius: var(--wf-radius-zeile);
 }
@@ -488,37 +488,37 @@
 /* The editor's table widget: the same look */
 /* A cell being edited gets its own small editor, whose .cm-scroller Obsidian sets to the text font;
    it keeps the table's font instead, so the cell doesn't switch typeface while typing */
-.markdown-source-view.mod-cm6 .cm-table-widget .cm-scroller {
+.markdown-source-view.mod-cm6 .cm-table-widget .cm-scroller:where(:not(.canvas-node, .canvas-node *)) {
   font-family: inherit;
 }
-.markdown-source-view.mod-cm6 .cm-table-widget table {
+.markdown-source-view.mod-cm6 .cm-table-widget table:where(:not(.canvas-node, .canvas-node *)) {
   font-family: var(--font-interface);
   font-variant-numeric: tabular-nums;
   border-collapse: separate;
   border-spacing: 0 3px;              /* a little air between the rounded rows */
 }
-.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td) {
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td):where(:not(.canvas-node, .canvas-node *)) {
   border-width: 0;
 }
-.markdown-source-view.mod-cm6 .cm-table-widget th {
+.markdown-source-view.mod-cm6 .cm-table-widget th:where(:not(.canvas-node, .canvas-node *)) {
   background: var(--wf-kopf);
   color: var(--wf-kopf-text);
 }
 
 /* Selected cells: Obsidian only draws the side edges of a selection; top and bottom get one too,
    so a selected range reads as a closed, clearly tinted box */
-.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td).is-selected.top::after {
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td).is-selected.top:where(:not(.canvas-node, .canvas-node *))::after {
   border-top-width: var(--table-selection-border-width);
   top: calc(-1 * var(--table-selection-border-width));       /* outside the row, like the side edges */
 }
-.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td).is-selected.bottom::after {
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td).is-selected.bottom:where(:not(.canvas-node, .canvas-node *))::after {
   border-bottom-width: var(--table-selection-border-width);
   bottom: calc(-1 * var(--table-selection-border-width));
 }
 
 /* ── Callouts: a lightly tinted box with an accent edge, title and text in the sans face ── */
 
-.callout {
+.callout:where(:not(.canvas-node, .canvas-node *)) {
   --wf-callout: var(--wf-akzent);
   background: color-mix(in srgb, var(--wf-callout) 8%, var(--background-primary));
   border: none;
@@ -529,67 +529,67 @@
 }
 .callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"],
   [data-callout="danger"], [data-callout="error"], [data-callout="bug"],
-  [data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) {
+  [data-callout="failure"], [data-callout="fail"], [data-callout="missing"]):where(:not(.canvas-node, .canvas-node *)) {
   --wf-callout: var(--wf-warnung);
 }
-.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) {
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]):where(:not(.canvas-node, .canvas-node *)) {
   --wf-callout: var(--color-cyan);
 }
-.callout .callout-title {
+.callout .callout-title:where(:not(.canvas-node, .canvas-node *)) {
   padding: 0;
   gap: 0.45em;
   font-family: var(--font-interface);
   color: var(--wf-callout);
 }
-.callout .callout-title :is(.callout-icon, .callout-icon .svg-icon) { color: var(--wf-callout); }
-.callout .callout-title .callout-icon svg { width: 1.05em; height: 1.05em; }
-.callout .callout-title .callout-fold { color: var(--wf-leise); }
-.callout-content {
+.callout .callout-title :is(.callout-icon, .callout-icon .svg-icon):where(:not(.canvas-node, .canvas-node *)) { color: var(--wf-callout); }
+.callout .callout-title .callout-icon svg:where(:not(.canvas-node, .canvas-node *)) { width: 1.05em; height: 1.05em; }
+.callout .callout-title .callout-fold:where(:not(.canvas-node, .canvas-node *)) { color: var(--wf-leise); }
+.callout-content:where(:not(.canvas-node, .canvas-node *)) {
   margin-top: 0.4em;
   font-family: var(--font-interface);
   font-size: 0.92em;
   line-height: 1.55;
 }
-.callout-content > :first-child { margin-top: 0; }
-.callout-content > :last-child { margin-bottom: 0; }
+.callout-content > :first-child:where(:not(.canvas-node, .canvas-node *)) { margin-top: 0; }
+.callout-content > :last-child:where(:not(.canvas-node, .canvas-node *)) { margin-bottom: 0; }
 
 /* ── Tasks ──────────────────────────────────────────────────────────── */
 
-.markdown-rendered .task-list-item-checkbox,
-.markdown-source-view.mod-cm6 .task-list-item-checkbox {
+.markdown-rendered .task-list-item-checkbox:where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view.mod-cm6 .task-list-item-checkbox:where(:not(.canvas-node, .canvas-node *)) {
   margin-inline-end: 0.6em;
 }
-.markdown-rendered input[type="checkbox"],
-.markdown-source-view input[type="checkbox"] {
+.markdown-rendered input[type="checkbox"]:where(:not(.canvas-node, .canvas-node *)),
+.markdown-source-view input[type="checkbox"]:where(:not(.canvas-node, .canvas-node *)) {
   border-width: 1.5px;
 }
 
 /* ── Properties (frontmatter): compact, in the sans face ── */
 
-.markdown-source-view .metadata-container,
-.markdown-preview-view .metadata-container {
+.markdown-source-view .metadata-container:where(:not(.canvas-node, .canvas-node *)),
+.markdown-preview-view .metadata-container:where(:not(.canvas-node, .canvas-node *)) {
   font-family: var(--font-interface);
   border-bottom: 1px solid var(--wf-linie);
   padding-bottom: 0.6em;
   margin-bottom: 1.8em;
 }
-.metadata-container .metadata-property {
+.metadata-container .metadata-property:where(:not(.canvas-node, .canvas-node *)) {
   padding: 2px 0;
 }
 
 /* ── Line numbers in the editor: small and quiet ── */
 
-.markdown-source-view.mod-cm6 .cm-gutters {
+.markdown-source-view.mod-cm6 .cm-gutters:where(:not(.canvas-node, .canvas-node *)) {
   background: transparent;
 }
-.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement {
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement:where(:not(.canvas-node, .canvas-node *)) {
   color: var(--wf-linie);
   font-family: var(--font-interface);
   font-size: 0.7em;
   font-variant-numeric: tabular-nums;
   padding-top: 0.35em;
 }
-.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-active {
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-active:where(:not(.canvas-node, .canvas-node *)) {
   color: var(--wf-leise);
 }
 
