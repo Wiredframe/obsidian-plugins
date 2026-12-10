@@ -1,0 +1,10 @@
+{
+	"id": "wf-pdf-position",
+	"name": "PDF-Position",
+	"version": "0.1.0",
+	"minAppVersion": "1.5.0",
+	"description": "Remembers the reading position in every PDF and returns to it when the file is opened again.",
+	"author": "Ulf Schuster",
+	"authorUrl": "https://wiredframe.de",
+	"isDesktopOnly": false
+}
