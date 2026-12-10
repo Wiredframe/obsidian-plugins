@@ -7,15 +7,6 @@ const VIEW = "wf-navigator";
 const RECENT = { path: ":recent", name: "Zuletzt bearbeitet" };
 const RECENT_MAX = 50;
 const IMAGES = new Set(["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif"]);
-const TYPE_ICONS = {
-	pdf: "file-text",
-	doc: "file-type", docx: "file-type", odt: "file-type", rtf: "file-type", pages: "file-type",
-	xls: "file-spreadsheet", xlsx: "file-spreadsheet", csv: "file-spreadsheet", numbers: "file-spreadsheet",
-	zip: "file-archive",
-	mp3: "file-audio", m4a: "file-audio", wav: "file-audio",
-	mp4: "file-video", mov: "file-video",
-	py: "file-code", js: "file-code", json: "file-code", xml: "file-code", xsd: "file-code", html: "file-code", xhtml: "file-code", css: "file-code",
-};
 
 module.exports = class NavigatorPlugin extends Plugin {
 	async onload() {
@@ -334,7 +325,7 @@ class NavigatorView extends ItemView {
 		const row = this.listEl.createDiv({ cls: "wfn-item", attr: { "data-path": file.path } });
 		const text = row.createDiv("wfn-item-text");
 		const top = text.createDiv("wfn-item-top");
-		top.createDiv({ cls: "wfn-item-title", text: file.extension === "md" ? file.basename : file.name });
+		top.createDiv({ cls: "wfn-item-title", text: file.basename });
 		top.createDiv({ cls: "wfn-item-date", text: when(file.stat.mtime) });
 		const preview = text.createDiv("wfn-item-preview");
 		if ((this.isRecent() || this.filter) && file.parent !== this.folder()) text.createDiv({ cls: "wfn-item-path", text: file.parent.path });
@@ -346,8 +337,8 @@ class NavigatorView extends ItemView {
 			if (img) this.thumb(row, img);
 		} else {
 			preview.setText(`${ext.toUpperCase()} · ${size(file.stat.size)}`);
+			// Only real pictures get a thumbnail; a type icon would only repeat the line above and cost title width
 			if (IMAGES.has(ext)) this.thumb(row, file);
-			else setIcon(row.createDiv("wfn-type"), TYPE_ICONS[ext] || "file");
 		}
 
 		// A click shows the file and keeps focus in the list (to flip through quickly); double-click jumps into the editor

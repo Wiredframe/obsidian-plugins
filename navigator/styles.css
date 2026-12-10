@@ -176,7 +176,7 @@ input.wfn-filter:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--interact
 .wfn-item-title {
 	flex: 1;
 	min-width: 0;
-	font-weight: 700;
+	font-weight: 600;
 	font-size: 14px;
 	color: var(--text-normal);
 	overflow: hidden;
@@ -197,7 +197,7 @@ input.wfn-filter:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--interact
 }
 .wfn-item-path { margin-top: 2px; font-size: 11px; color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.wfn-thumb, .wfn-type {
+.wfn-thumb {
 	flex: none;
 	width: 42px;
 	height: 42px;
@@ -205,8 +205,6 @@ input.wfn-filter:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--interact
 	align-self: center;
 }
 .wfn-thumb { object-fit: cover; background: var(--background-secondary); }
-.wfn-type { display: grid; place-items: center; background: var(--background-secondary); color: var(--text-muted); }
-.wfn-type svg { width: 20px; height: 20px; }
 
 .wfn-empty { padding: 24px 14px; text-align: center; font-size: 12px; color: var(--text-faint); }
 
