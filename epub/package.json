@@ -1,0 +1,20 @@
+{
+	"name": "wf-epub",
+	"version": "0.2.0",
+	"description": "Obsidian plugin: a small, locked-down EPUB reader",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+	},
+	"dependencies": {
+		"fflate": "0.8.2"
+	},
+	"devDependencies": {
+		"@types/node": "20.19.43",
+		"esbuild": "0.21.5",
+		"obsidian": "1.13.1",
+		"typescript": "5.9.3"
+	}
+}

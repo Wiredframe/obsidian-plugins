@@ -1,0 +1,10 @@
+{
+	"id": "wf-epub",
+	"name": "EPUB",
+	"version": "0.2.0",
+	"minAppVersion": "1.5.0",
+	"description": "Reads EPUB files in one scrolling column with contents, bookmarks, highlights and search. Book scripts never run and books cannot reach the network.",
+	"author": "Ulf Schuster",
+	"authorUrl": "https://wiredframe.de",
+	"isDesktopOnly": true
+}
